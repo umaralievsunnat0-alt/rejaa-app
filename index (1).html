@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kunlik reja va xarajat</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --fb-bg:#fff; --fb-text:#16181d; --fb-hint:#7b808a; --fb-btn:#2481cc; --fb-btnt:#fff; --fb-card:#f2f3f5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fb-bg:#17212b; --fb-text:#f1f3f5; --fb-hint:#8a95a3; --fb-btn:#4a9be0; --fb-btnt:#fff; --fb-card:#232e3c; }
+  }
+  :root {
+    --bg: var(--tg-theme-bg-color, var(--fb-bg));
+    --text: var(--tg-theme-text-color, var(--fb-text));
+    --hint: var(--tg-theme-hint-color, var(--fb-hint));
+    --btn: var(--tg-theme-button-color, var(--fb-btn));
+    --btntext: var(--tg-theme-button-text-color, var(--fb-btnt));
+    --card: var(--tg-theme-secondary-bg-color, var(--fb-card));
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 14px 16px 28px; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.35;
+  }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--btn); outline-offset: 2px; }
+  h1 { font-size: 20px; margin: 4px 0 12px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; color: var(--hint); font-weight: 600; }
+  [hidden] { display: none !important; }
+
+  .tabs { display: flex; gap: 4px; padding: 4px; background: var(--card); border-radius: 12px; margin-bottom: 14px; }
+  .tabs button { flex: 1; padding: 9px 6px; border: none; border-radius: 9px; background: none; color: var(--hint); font-weight: 600; }
+  .tabs button.on { background: var(--bg); color: var(--text); }
+
+  .task { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+  .task input[type=checkbox] { width: 20px; height: 20px; flex: none; }
+  .task .info { flex: 1; min-width: 0; }
+  .task .title { word-break: break-word; }
+  .task.done .title { text-decoration: line-through; color: var(--hint); }
+  .task .when { font-size: 13px; color: var(--hint); }
+  .del { background: none; border: none; font-size: 17px; color: var(--hint); padding: 4px 6px; }
+  .empty { color: var(--hint); padding: 8px 0; }
+
+  .form { display: grid; gap: 8px; }
+  input[type=text], input[type=date], input[type=time] {
+    width: 100%; padding: 11px 12px; font-size: 16px; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--hint) 45%, transparent); background: var(--bg); color: var(--text);
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .main { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--btn); color: var(--btntext); font-weight: 600; }
+  .secondary { width: 100%; padding: 10px; border: 1px solid var(--btn); border-radius: 10px; background: none; color: var(--btn); }
+  .status { margin-top: 8px; color: var(--hint); font-size: 14px; min-height: 18px; }
+  .save { margin-top: 20px; }
+
+  /* Xarajat */
+  .mon { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .mon button { width: 40px; height: 36px; border: none; border-radius: 10px; background: var(--card); color: var(--text); font-size: 20px; }
+  .mon .label { font-weight: 600; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 16px; font-weight: 500; color: var(--hint); letter-spacing: 0; }
+  .sub { color: var(--hint); font-size: 14px; min-height: 20px; }
+  .bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--card); margin: 12px 0 10px; }
+  .bar i { display: block; height: 100%; transition: width .3s; }
+  .leg { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 15px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .leg .nm { flex: 1; }
+  .leg .pc { color: var(--hint); font-size: 13px; width: 38px; text-align: right; }
+  .leg .am, .exp .am { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .chip { flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid transparent; background: var(--card); color: var(--text); font-size: 14px; }
+  .chip.on { border-color: var(--btn); background: color-mix(in srgb, var(--btn) 14%, var(--bg)); }
+  .day { font-size: 13px; color: var(--hint); margin: 14px 0 4px; }
+  .exp { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+  .exp .ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; flex: none; }
+  .exp .nt { flex: 1; min-width: 0; word-break: break-word; }
+  .exp .ct { font-size: 12px; color: var(--hint); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="tabs">
+    <button class="on" data-tab="plans">📋 Rejalar</button>
+    <button data-tab="exp">💸 Xarajat</button>
+  </div>
+
+  <section id="plans">
+    <h1>Rejalarim</h1>
+    <div id="list"></div>
+    <h2>Yangi reja</h2>
+    <div class="form">
+      <input type="text" id="text" placeholder="Reja matni" maxlength="200">
+      <div class="row"><input type="date" id="date"><input type="time" id="time"></div>
+      <button class="secondary" id="addBtn">+ Qo'shish</button>
+    </div>
+    <div class="save">
+      <button class="main" id="saveBtn">Saqlash va yuborish</button>
+      <div class="status" id="status"></div>
+    </div>
+  </section>
+
+  <section id="exp" hidden>
+    <div class="mon">
+      <button id="prev" aria-label="Oldingi oy">‹</button>
+      <div class="label" id="monLabel"></div>
+      <button id="next" aria-label="Keyingi oy">›</button>
+    </div>
+    <div class="big"><span id="total">0</span> <small>so'm</small></div>
+    <div class="sub" id="todayTotal"></div>
+    <div class="bar" id="bar"></div>
+    <div id="legend"></div>
+
+    <h2>Yangi xarajat</h2>
+    <div class="form">
+      <input type="text" id="amt" inputmode="numeric" placeholder="Summa (so'm)">
+      <div class="chips" id="chips"></div>
+      <input type="text" id="note" placeholder="Izoh (ixtiyoriy)" maxlength="60">
+      <button class="main" id="addExp">Xarajatni qo'shish</button>
+      <div class="status" id="expStatus"></div>
+    </div>
+
+    <h2>Tarix</h2>
+    <div id="hist"></div>
+  </section>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  const $ = id => document.getElementById(id);
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // ---------- Yorliqlar ----------
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+    $("plans").hidden = b.dataset.tab !== "plans";
+    $("exp").hidden = b.dataset.tab !== "exp";
+  }));
+
+  // ---------- Rejalar (bot yuborgan ?d=... dan o'qiladi) ----------
+  function decodeTasks() {
+    try {
+      const p = new URLSearchParams(location.search).get("d");
+      if (!p) return [];
+      let b = p.replace(/-/g, "+").replace(/_/g, "/");
+      while (b.length % 4) b += "=";
+      const bytes = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return []; }
+  }
+  const tasks = decodeTasks().map(a => ({ id: a[0], text: a[1], date: a[2], time: a[3], done: !!a[4] }));
+  const doneIds = new Set(), delIds = new Set(), added = [];
+  $("date").value = new Date().toLocaleDateString("sv-SE");
+
+  function taskRow(o) {
+    const row = el("div", "task" + (o.done ? " done" : ""));
+    if (o.checkbox) {
+      const cb = el("input"); cb.type = "checkbox"; cb.checked = o.done; cb.disabled = o.locked;
+      cb.addEventListener("change", () => o.onCheck(cb.checked));
+      row.appendChild(cb);
+    }
+    const info = el("div", "info");
+    info.appendChild(el("div", "title", o.text));
+    info.appendChild(el("div", "when", (o.isNew ? "🆕 " : "") + o.date + (o.time ? " " + o.time : "")));
+    row.appendChild(info);
+    const d = el("button", "del", "🗑"); d.addEventListener("click", o.onDelete);
+    row.appendChild(d);
+    return row;
+  }
+  function renderPlans() {
+    const box = $("list"); box.innerHTML = ""; let n = 0;
+    tasks.forEach(t => {
+      if (delIds.has(t.id)) return; n++;
+      box.appendChild(taskRow({
+        text: t.text, date: t.date, time: t.time, done: t.done || doneIds.has(t.id),
+        checkbox: true, locked: t.done,
+        onCheck: c => { c ? doneIds.add(t.id) : doneIds.delete(t.id); renderPlans(); },
+        onDelete: () => { delIds.add(t.id); renderPlans(); }
+      }));
+    });
+    added.forEach((a, i) => { n++;
+      box.appendChild(taskRow({ text: a.text, date: a.date, time: a.time, done: false, isNew: true,
+        onDelete: () => { added.splice(i, 1); renderPlans(); } }));
+    });
+    if (!n) box.appendChild(el("div", "empty", "Hozircha reja yo'q. Pastdan qo'shing."));
+  }
+  $("addBtn").addEventListener("click", () => {
+    const t = $("text").value.trim();
+    if (!t) { $("status").textContent = "Reja matnini yozing."; return; }
+    added.push({ text: t, date: $("date").value, time: $("time").value || "" });
+    $("text").value = ""; $("time").value = ""; $("status").textContent = "";
+    renderPlans();
+  });
+  $("saveBtn").addEventListener("click", () => {
+    const p = { add: added, done: [...doneIds], del: [...delIds] };
+    if (!p.add.length && !p.done.length && !p.del.length) { $("status").textContent = "O'zgarish yo'q."; return; }
+    if (tg && tg.sendData) tg.sendData(JSON.stringify(p));
+    else $("status").textContent = "Bu sahifani Telegram ichida, bot tugmasi orqali oching.";
+  });
+
+  // ---------- Xarajatlar (shu qurilmada saqlanadi) ----------
+  const CATS = [
+    ["food", "🍽", "Ovqat", "#4f9d8a"], ["trans", "🚕", "Transport", "#e0a43c"],
+    ["shop", "🛒", "Do'kon", "#6b8fd6"], ["home", "🏠", "Uy", "#b5679b"],
+    ["fun", "🎮", "Dam olish", "#8bbd5b"], ["edu", "📚", "O'qish", "#9a7fd1"],
+    ["health", "💊", "Sog'liq", "#d46a6a"], ["other", "➕", "Boshqa", "#8a8f98"]
+  ];
+  const catOf = id => CATS.find(c => c[0] === id) || CATS[7];
+  const MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+  const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const ymd = d => d.toLocaleDateString("sv-SE");
+
+  function loadExp() { try { return JSON.parse(localStorage.getItem("exp_v1") || "[]"); } catch (e) { return []; } }
+  function saveExp() { try { localStorage.setItem("exp_v1", JSON.stringify(exps)); } catch (e) {} }
+
+  let exps = loadExp(), sel = "food";
+  let view = new Date(); view.setDate(1);
+
+  function renderChips() {
+    const box = $("chips"); box.innerHTML = "";
+    CATS.forEach(c => {
+      const b = el("button", "chip" + (sel === c[0] ? " on" : ""), c[1] + " " + c[2]);
+      b.addEventListener("click", () => { sel = c[0]; renderChips(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderExp() {
+    const key = ymd(view).slice(0, 7);
+    $("monLabel").textContent = MONTHS[view.getMonth()] + " " + view.getFullYear();
+    const items = exps.filter(e => e.d.startsWith(key));
+    const total = items.reduce((s, e) => s + e.a, 0);
+    $("total").textContent = fmt(total);
+
+    const today = ymd(new Date());
+    const tt = items.filter(e => e.d === today).reduce((s, e) => s + e.a, 0);
+    $("todayTotal").textContent = key === today.slice(0, 7) ? "Bugun: " + fmt(tt) + " so'm" : "";
+
+    const sums = {};
+    items.forEach(e => sums[e.c] = (sums[e.c] || 0) + e.a);
+    const ranked = Object.entries(sums).sort((a, b) => b[1] - a[1]);
+
+    const bar = $("bar"); bar.innerHTML = "";
+    const leg = $("legend"); leg.innerHTML = "";
+    ranked.forEach(([id, v]) => {
+      const c = catOf(id), pct = total ? v / total * 100 : 0;
+      const seg = el("i"); seg.style.width = pct + "%"; seg.style.background = c[3]; bar.appendChild(seg);
+      const row = el("div", "leg");
+      const dot = el("span", "dot"); dot.style.background = c[3];
+      row.appendChild(dot);
+      row.appendChild(el("span", "nm", c[1] + " " + c[2]));
+      row.appendChild(el("span", "pc", Math.round(pct) + "%"));
+      row.appendChild(el("span", "am", fmt(v)));
+      leg.appendChild(row);
+    });
+    if (!ranked.length) leg.appendChild(el("div", "empty", "Bu oyda xarajat yo'q. Birinchisini pastdan qo'shing."));
+
+    const hist = $("hist"); hist.innerHTML = "";
+    const sorted = items.slice().sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
+    let lastDay = "";
+    sorted.forEach(e => {
+      if (e.d !== lastDay) {
+        lastDay = e.d;
+        const label = e.d === today ? "Bugun" : (+e.d.slice(8)) + "-" + MONTHS[+e.d.slice(5, 7) - 1].toLowerCase();
+        hist.appendChild(el("div", "day", label));
+      }
+      const c = catOf(e.c);
+      const row = el("div", "exp");
+      const ic = el("div", "ic", c[1]);
+      ic.style.background = "color-mix(in srgb, " + c[3] + " 22%, var(--bg))";
+      row.appendChild(ic);
+      const nt = el("div", "nt");
+      nt.appendChild(el("div", "", e.n || c[2]));
+      if (e.n) nt.appendChild(el("div", "ct", c[2]));
+      row.appendChild(nt);
+      row.appendChild(el("div", "am", fmt(e.a)));
+      const d = el("button", "del", "🗑"); d.setAttribute("aria-label", "O'chirish");
+      d.addEventListener("click", () => {
+        const go = () => { exps = exps.filter(x => x.id !== e.id); saveExp(); renderExp(); };
+        if (tg && tg.showConfirm) tg.showConfirm("Bu xarajat o'chirilsinmi?", ok => ok && go()); else go();
+      });
+      row.appendChild(d);
+      hist.appendChild(row);
+    });
+  }
+
+  $("prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); renderExp(); });
+  $("next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); renderExp(); });
+  $("amt").addEventListener("input", () => {
+    const v = $("amt").value.replace(/\D/g, "");
+    $("amt").value = v ? fmt(+v) : "";
+  });
+  $("addExp").addEventListener("click", () => {
+    const a = +$("amt").value.replace(/\D/g, "");
+    if (!a) { $("expStatus").textContent = "Summani raqam bilan yozing, masalan 15 000."; return; }
+    exps.push({ id: Date.now(), d: ymd(new Date()), a: a, c: sel, n: $("note").value.trim() });
+    saveExp();
+    $("amt").value = ""; $("note").value = ""; $("expStatus").textContent = "";
+    view = new Date(); view.setDate(1);
+    renderExp();
+  });
+
+  renderPlans();
+  renderChips();
+  renderExp();
+</script>
+</body>
+</html>
