@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>English</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#10142a;--card:#1a1f3d;--card2:#232949;--tx:#eef0ff;--mut:#8b92c4;--ac:#7c6cff;--bl:#4aa3ff;--gr:#34d399;--or:#fbbf24;--rd:#fb7185}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#main{padding:18px 16px calc(96px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 10px}p{margin:0}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#5b4bff,#3d8bff);border-radius:26px;padding:20px;margin:14px 0}
+.hero .big{font-size:56px;font-weight:800;line-height:1}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.g{flex:1}
+.stat{background:rgba(255,255,255,.16);border-radius:16px;padding:10px 14px;flex:1}
+.stat b{font-size:22px;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border-radius:16px;padding:14px 18px;font-weight:700;width:100%}
+.btn.s{width:auto;padding:10px 16px;border-radius:14px;font-size:14px}
+.btn.o{background:var(--card2)}
+input,textarea{width:100%;background:var(--card2);color:var(--tx);border:2px solid transparent;border-radius:14px;padding:14px;font:inherit;outline:0}
+input:focus,textarea:focus{border-color:var(--ac)}
+textarea{min-height:110px;resize:vertical}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--card2)}
+.task:first-of-type{border-top:0}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;flex:none}
+.done .dot{background:var(--gr);border-color:var(--gr);color:#10142a;font-weight:800}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.mode{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;border-left:6px solid var(--c)}
+.mode i{font-size:30px;font-style:normal}
+.word{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--card2)}
+.word b{display:block}.ic{background:var(--card2);border-radius:12px;width:40px;height:40px;flex:none;font-size:16px}
+.bar{height:8px;background:var(--card2);border-radius:8px;overflow:hidden;margin:6px 0 20px}.bar div{height:100%;background:var(--bl);border-radius:8px;transition:width .3s}
+.q{font-size:30px;font-weight:800;text-align:center;margin:18px 0 6px}
+.opt{display:block;width:100%;background:var(--card);border:2px solid var(--card2);border-radius:18px;padding:16px;margin-bottom:10px;font-size:18px;font-weight:600;text-align:left}
+.opt.ok{background:#12372d;border-color:var(--gr)}.opt.no{background:#431a29;border-color:var(--rd);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;scrollbar-width:none;background:#151a35;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--card2)}
+nav::-webkit-scrollbar{display:none}nav button{flex:0 0 19%;background:none;color:var(--mut);font-size:11px;padding:6px 0}
+nav button i{display:block;font-size:22px;font-style:normal}nav button.on{color:#fff}nav button.on i{transform:scale(1.15)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#fff;color:#10142a;padding:10px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+details{margin-top:12px}summary{color:var(--bl);font-weight:600;cursor:pointer;padding:6px 0}
+.ex{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+input{color-scheme:dark}.row>input{min-width:0}
+button.dot{background:none;padding:0;color:inherit}.done button.dot{background:var(--gr);color:#10142a}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{background:var(--card2);border-radius:20px;padding:8px 14px;font-size:14px}.chip.on{background:var(--ac);color:#fff}
+.seg{display:flex;height:12px;border-radius:8px;overflow:hidden;gap:2px;margin-bottom:6px}
+.chart{display:flex;gap:6px;align-items:flex-end;height:150px;margin-top:14px}.cb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px}.cb div{width:100%;border-radius:8px;max-height:calc(100% - 34px)}.cv{font-size:10px;color:var(--mut);min-height:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="main"></div>
+<div id="toast"></div>
+<nav>
+<button data-a="tab" data-v="home"><i>🏠</i>Bugun</button>
+<button data-a="tab" data-v="spend"><i>💸</i>Xarajat</button>
+<button data-a="tab" data-v="goals"><i>🏆</i>Maqsad</button>
+<button data-a="tab" data-v="grammar"><i>📘</i>Grammatika</button>
+<button data-a="tab" data-v="vocab"><i>🔤</i>Lug'at</button>
+<button data-a="tab" data-v="quiz"><i>🎯</i>Test</button>
+<button data-a="tab" data-v="stats"><i>📊</i>Statistika</button>
+<button data-a="tab" data-v="profile"><i>👤</i>Profil</button>
+</nav>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;
+try{tg&&(tg.ready(),tg.expand())}catch(e){}
+const hap=t=>{try{if(!tg||!tg.HapticFeedback)return;t==='ok'||t==='err'?tg.HapticFeedback.notificationOccurred(t==='ok'?'success':'error'):tg.HapticFeedback.impactOccurred('light')}catch(e){}};
+// Eslatma serveri manzili (masalan: https://eslatma.onrender.com)
+const API='';
+const KEY='eng_app_v1';
+const seed=[['apple','olma'],['book','kitob'],['water','suv'],['friend',"do'st"],['house','uy'],['happy','xursand'],['big','katta'],['teacher',"o'qituvchi"],['city','shahar'],['work','ish'],['family','oila'],['morning','ertalab']].map(a=>({en:a[0],uz:a[1]}));
+let S={vocab:seed,score:0,streak:0,last:'',day:'',done:{},rounds:0,tasks:[],spend:[],goals:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const pad=n=>String(n).padStart(2,'0');
+const day=(o=0)=>{const d=new Date(Date.now()-o*864e5);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+if(S.day!==day()){S.day=day();S.done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const speak=(t,r=1)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}catch(e){}};
+let tm;const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tm);tm=setTimeout(()=>t.className='',1800)};
+
+const G=[
+{t:'Present Simple',d:'Odatiy, takrorlanuvchi ish. He/she/it bilan fe\'lga -s qo\'shiladi.',e:'She works every day. They play football.'},
+{t:'Articles: a / an / the',d:'a – undosh tovush oldidan, an – unli tovush oldidan, the – aniq narsa.',e:'a book, an apple, the sun'},
+{t:'Prepositions of time',d:'at – aniq vaqt, on – kun, in – oy/yil/fasl.',e:'at 8:00, on Monday, in May'},
+{t:'There is / There are',d:'Birlik uchun is, ko\'plik uchun are.',e:'There is a cat. There are two cats.'}];
+const GQ=[
+['She ___ to school every day.',['go','goes','going','gone'],1],['I have ___ apple.',['a','an','the','—'],1],
+['They ___ football on Sundays.',['plays','play','playing','is play'],1],['The meeting is ___ 9:00.',['in','on','at','by'],2],
+['We have a lesson ___ Monday.',['in','at','on','to'],2],['There ___ three books on the table.',['is','are','be','was'],1],
+['He ___ coffee every morning.',['drink','drinks','drinking','drank'],1],['My birthday is ___ July.',['on','at','in','of'],2],
+['___ sun is very hot today.',['A','An','The','—'],2],['There ___ a pen in my bag.',['are','is','be','were'],1]];
+
+let tab='home',Q=null,resetAsk=false,search='';
+const MODES=[{id:'words',i:'🔤',t:"So'z testi",d:'Tarjimasini toping',c:'#34d399'},{id:'grammar',i:'📘',t:'Grammatika',d:"Bo'sh joyni to'ldiring",c:'#4aa3ff'},{id:'listen',i:'🎧',t:'Listening',d:'Eshiting va tanlang',c:'#fbbf24'}];
+
+function render(keep){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+ const m=$('#main');
+ if(tab==='home')m.innerHTML=home()+tasks();
+ else if(tab==='grammar')m.innerHTML=grammar();
+ else if(tab==='vocab'){m.innerHTML=vocab();list()}
+ else if(tab==='quiz')m.innerHTML=quiz();
+ else if(tab==='spend')m.innerHTML=spend();
+ else if(tab==='goals')m.innerHTML=goals();
+ else if(tab==='stats')m.innerHTML=stats();
+ else m.innerHTML=profile();
+ if(!keep)window.scrollTo(0,0);const on=document.querySelector('nav .on');if(on)on.parentNode.scrollTo({left:on.offsetLeft-on.parentNode.clientWidth/2+on.offsetWidth/2});
+}
+function home(){
+ const n=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||"do'st";
+ const k=MODES.filter(x=>S.done[x.id]).length;
+ return `<h1>Salom, ${esc(n)} 👋</h1><p class="mut">Bugungi maqsad: 3 ta mashq</p>
+ <div class="hero"><div class="row sp"><div><div class="big num">🔥 ${fmt(S.streak)}</div><div>kun ketma-ket</div></div>
+ <div style="text-align:right"><div style="font-size:30px;font-weight:800" class="num">${fmt(S.score)}</div><div>ball</div></div></div>
+ <div class="row" style="margin-top:16px"><div class="stat"><b class="num">${k}/3</b>mashq</div><div class="stat"><b class="num">${fmt(S.vocab.length)}</b>so'z</div></div></div>
+ <div class="card">${MODES.map(x=>`<div class="task ${S.done[x.id]?'done':''}"><div class="dot">${S.done[x.id]?'✓':''}</div><div class="g"><div class="t">${x.i} ${x.t}</div><div class="mut">${x.d}</div></div>${S.done[x.id]?'':`<button class="btn s" data-a="start" data-v="${x.id}">Boshlash</button>`}</div>`).join('')}</div>`;
+}
+function grammar(){
+ return `<h1>Grammatika</h1><p class="mut">Qoida o'qing, keyin mashq qiling</p><div style="height:14px"></div>`+G.map(g=>`<div class="card"><b style="font-size:18px">${g.t}</b><p class="mut" style="margin-top:6px">${g.d}</p><div class="ex">${g.e}</div></div>`).join('')+`<button class="btn" data-a="start" data-v="grammar">📘 Mashq qilish</button>`;
+}
+function vocab(){
+ return `<h1>Lug'at</h1><p class="mut"><span class="num">${fmt(S.vocab.length)}</span> ta so'z</p><div style="height:14px"></div>
+ <div class="card"><input id="en" placeholder="English (masalan: apple)" autocomplete="off" autocapitalize="none"><div style="height:8px"></div>
+ <input id="uz" placeholder="Tarjimasi (masalan: olma)" autocomplete="off"><div style="height:10px"></div>
+ <button class="btn" data-a="add">+ Qo'shish</button>
+ <details><summary>Ko'p so'zni birdan qo'shish</summary><p class="mut" style="margin:6px 0 8px">Har qatorga bitta: <b>apple - olma</b></p><textarea id="bulk" placeholder="apple - olma&#10;book - kitob&#10;water - suv"></textarea><div style="height:8px"></div><button class="btn o" data-a="bulk">Hammasini qo'shish</button></details></div>
+ <input id="srch" placeholder="🔍 Qidirish" value="${esc(search)}" autocomplete="off"><div id="vl" class="card" style="margin-top:12px"></div>`;
+}
+function list(){
+ const q=search.toLowerCase(),v=$('#vl');if(!v)return;
+ const a=S.vocab.map((w,i)=>[w,i]).filter(x=>!q||x[0].en.toLowerCase().includes(q)||x[0].uz.toLowerCase().includes(q));
+ v.innerHTML=a.length?a.map(x=>`<div class="word"><div class="g"><b>${esc(x[0].en)}</b><span class="mut">${esc(x[0].uz)}</span></div><button class="ic" data-a="say" data-v="${x[1]}">🔊</button><button class="ic" data-a="del" data-v="${x[1]}">🗑</button></div>`).join(''):`<p class="mut">So'z topilmadi. Yuqoridan yangi so'z qo'shing.</p>`;
+}
+function addWord(en,uz){en=en.trim();uz=uz.trim();if(!en||!uz)return 0;if(S.vocab.some(w=>w.en.toLowerCase()===en.toLowerCase()))return 0;S.vocab.unshift({en,uz});return 1}
+function quiz(){
+ if(!Q)return `<h1>Test</h1><p class="mut">Mashq turini tanlang</p><div style="height:14px"></div>`+MODES.map(x=>`<button class="mode" style="--c:${x.c}" data-a="start" data-v="${x.id}"><i>${x.i}</i><div><b>${x.t}</b><div class="mut">${x.d}</div></div></button>`).join('');
+ if(Q.i>=Q.qs.length)return `<div class="card" style="text-align:center;margin-top:30px"><div style="font-size:60px">${Q.ok>=Q.qs.length*0.7?'🎉':'💪'}</div><h1 class="num">${Q.ok} / ${Q.qs.length}</h1><p class="mut">To'g'ri javoblar</p><div class="hero" style="margin:18px 0"><div class="big num">+${fmt(Q.ok*10)}</div>ball</div><button class="btn" data-a="start" data-v="${Q.mode}">Yana bir marta</button><div style="height:10px"></div><button class="btn o" data-a="close">Bosh sahifa</button></div>`;
+ const q=Q.qs[Q.i];
+ return `<div class="row sp mut"><span class="num">${Q.i+1} / ${Q.qs.length}</span><button class="btn o s" data-a="close">✕</button></div><div class="bar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div>
+ <p class="mut" style="text-align:center">${q.l}</p>
+ ${q.sp?`<div class="q">${q.listen?'🎧':esc(q.p)}</div><div class="row" style="justify-content:center;margin-bottom:18px"><button class="btn o s" data-a="sq" data-v="1">🔊 Eshitish</button><button class="btn o s" data-a="sq" data-v=".7">🐢 Sekin</button></div>`:`<div class="q" style="font-size:24px">${esc(q.p)}</div><div style="height:12px"></div>`}
+ ${q.o.map((o,i)=>`<button class="opt ${Q.ans===null?'':o===q.a?'ok':o===Q.ans?'no':''}" data-a="opt" data-v="${i}">${esc(o)}</button>`).join('')}
+ ${Q.ans!==null?`<button class="btn" data-a="next">Keyingisi</button>`:''}`;
+}
+function profile(){
+ return `<h1>Profil</h1><div style="height:14px"></div><div class="card"><div class="row sp"><span>Jami ball</span><b class="num">${fmt(S.score)}</b></div></div>
+ <div class="card"><div class="row sp"><span>Streak</span><b class="num">🔥 ${fmt(S.streak)} kun</b></div></div>
+ <div class="card"><div class="row sp"><span>Lug'atdagi so'zlar</span><b class="num">${fmt(S.vocab.length)}</b></div></div>
+ <div class="card"><div class="row sp"><span>Tugatilgan mashqlar</span><b class="num">${fmt(S.rounds)}</b></div></div>
+ <button class="btn o" data-a="reset">${resetAsk?'Ishonchingiz komilmi? Yana bosing':'Hammasini tozalash'}</button>`;
+}
+const num=s=>+String(s).replace(/\D/g,'')||0;
+const kf=n=>n>=1000?Math.round(n/1000)+'k':n;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const lbl=ts=>{const d=new Date(ts);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const CATS=[['🍽','Ovqat','#fbbf24'],['🚕','Transport','#4aa3ff'],['🛒',"Do'kon",'#34d399'],['🏠','Uy','#a78bfa'],['🎮','Dam olish','#fb7185'],['💊',"Sog'liq",'#2dd4bf'],['📦','Boshqa','#94a3b8']];
+const DN=['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'];
+let cat=0;
+const H=()=>({'Content-Type':'application/json',Authorization:'tma '+tg.initData});
+async function push(t){
+ if(!API)return "Server manzili (API) kiritilmagan";
+ if(!tg||!tg.initData)return "Mini appni Telegram ichida oching";
+ try{const r=await fetch(API+'/api/reminders',{method:'POST',headers:H(),body:JSON.stringify({id:t.id,text:t.text,ts:t.ts})});return r.ok||('Server xatosi '+r.status)}catch(e){return "Serverga ulanib bo'lmadi"}
+}
+async function unpush(id){if(!API||!tg||!tg.initData)return;try{await fetch(API+'/api/reminders/'+id,{method:'DELETE',headers:H()})}catch(e){}}
+async function sync(silent){
+ const l=S.tasks.filter(t=>t.ts>Date.now()&&!t.dn&&!t.sent);
+ if(!l.length){if(!silent)toast('Hammasi yuborilgan ✓');return}
+ let n=0,err='';
+ for(const t of l){const r=await push(t);if(r===true){t.sent=true;n++}else err=r}
+ save();if(n)render(true);
+ if(!silent)toast(n?n+" ta eslatma rejalandi ✓":'⚠ '+err);
+}
+function addTask(){
+ const tx=$('#tx').value.trim();if(!tx){toast('Vazifa matnini yozing');return}
+ let d=$('#td').value||day(),t=$('#tt').value;
+ const m=tx.match(/(\d{1,2})[:.](\d{2})/);
+ if(!t&&m)t=pad(+m[1])+':'+m[2];
+ if(/ertaga/i.test(tx)&&d===day())d=day(-1);
+ let ts=0;
+ if(t){ts=new Date(d+'T'+t).getTime();if(!(ts>Date.now())){toast("Bu vaqt o'tib ketgan");return}}
+ const k={id:uid(),text:tx,ts,dn:'',sent:false};
+ S.tasks.push(k);save();render(true);
+ if(ts)push(k).then(r=>{if(r===true){k.sent=true;save();render(true);toast('Eslatma rejalandi ✓')}else toast('⚠ '+r)});
+}
+function tasks(){
+ const l=S.tasks.filter(t=>!t.dn||t.dn===day()).sort((a,b)=>(!!a.dn)-(!!b.dn)||(a.ts||9e15)-(b.ts||9e15));
+ const dn=l.filter(t=>t.dn).length;
+ return `<h2 class="row sp"><span>Vazifalar va eslatmalar</span><span class="mut num">${dn}/${l.length}</span></h2>
+ <div class="card">${l.length?l.map(t=>`<div class="task ${t.dn?'done':''}"><button class="dot" data-a="tdone" data-v="${t.id}">${t.dn?'✓':''}</button><div class="g"><div class="t">${esc(t.text)}</div>${t.ts?`<div class="mut num">⏰ ${lbl(t.ts)} ${t.sent?'· rejalandi ✓':(t.dn?'':'· ⚠ yuborilmagan')}</div>`:''}</div><button class="ic" data-a="tdel" data-v="${t.id}">🗑</button></div>`).join(''):`<p class="mut">Hali vazifa yo'q. Pastdan qo'shing.</p>`}</div>
+ <div class="card"><b>Yangi reja</b><div style="height:10px"></div>
+ <input id="tx" placeholder="Masalan: kitob o'qish" autocomplete="off">
+ <div class="row" style="margin-top:8px"><input type="date" id="td" value="${day()}"><input type="time" id="tt"></div>
+ <div class="chips"><button class="chip" data-a="chip" data-v="d0">Bugun</button><button class="chip" data-a="chip" data-v="d1">Ertaga</button><button class="chip" data-a="chip" data-v="t08:00">🌅 08:00</button><button class="chip" data-a="chip" data-v="t13:00">☀️ 13:00</button><button class="chip" data-a="chip" data-v="t21:00">🌙 21:00</button></div>
+ <button class="btn" data-a="addtask">+ Qo'shish</button><div style="height:8px"></div><button class="btn o" data-a="sync">Saqlash va yuborish</button></div>`;
+}
+function spend(){
+ const mo=day().slice(0,7),ms=S.spend.filter(x=>x.d.startsWith(mo)),tot=ms.reduce((a,x)=>a+x.a,0),td=S.spend.filter(x=>x.d===day()).reduce((a,x)=>a+x.a,0);
+ const by=CATS.map((c,i)=>[i,ms.filter(x=>x.c===i).reduce((a,x)=>a+x.a,0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const h=S.spend.slice(0,30).map(x=>`<div class="word"><div class="ic" style="display:grid;place-items:center">${CATS[x.c][0]}</div><div class="g"><b>${esc(x.n||CATS[x.c][1])}</b><span class="mut num">${x.d===day()?'Bugun':x.d.slice(8)+'.'+x.d.slice(5,7)}</span></div><b class="num">${fmt(x.a)}</b><button class="ic" data-a="sdel" data-v="${x.id}">🗑</button></div>`).join('')||`<p class="mut">Hali xarajat yo'q.</p>`;
+ return `<h1>Xarajat</h1><p class="mut">Shu oy</p>
+ <div class="hero"><div class="big num" style="font-size:40px">${fmt(tot)} <span style="font-size:18px">so'm</span></div><div style="margin-top:6px">Bugun: <b class="num">${fmt(td)}</b> so'm</div></div>
+ ${by.length?`<div class="card"><div class="seg">${by.map(x=>`<div style="flex:${x[1]};background:${CATS[x[0]][2]}"></div>`).join('')}</div>${by.map(x=>`<div class="row sp" style="margin-top:8px"><span>${CATS[x[0]][0]} ${CATS[x[0]][1]}</span><span class="num"><b>${fmt(x[1])}</b> <span class="mut">${Math.round(x[1]/tot*100)}%</span></span></div>`).join('')}</div>`:''}
+ <div class="card"><b>Yangi xarajat</b><div style="height:10px"></div>
+ <input id="sa" class="money" inputmode="numeric" placeholder="Summa (so'm)" autocomplete="off">
+ <div class="chips">${[10000,25000,50000,100000].map(v=>`<button class="chip" data-a="sadd" data-v="${v}">+${fmt(v)}</button>`).join('')}</div>
+ <div class="chips">${CATS.map((c,i)=>`<button class="chip ${i===cat?'on':''}" data-a="cat" data-v="${i}">${c[0]} ${c[1]}</button>`).join('')}</div>
+ <input id="sn" placeholder="Izoh (ixtiyoriy)" autocomplete="off"><div style="height:10px"></div>
+ <button class="btn" data-a="spadd">Xarajatni qo'shish</button></div>
+ <h2>Tarix</h2><div class="card">${h}</div>`;
+}
+function goals(){
+ const st=S.goals.reduce((a,g)=>a+g.s,0),tt=S.goals.reduce((a,g)=>a+g.t,0);
+ return `<h1>Maqsad</h1><div style="height:10px"></div>
+ <div class="hero"><div>Jami jamg'arma</div><div class="big num" style="font-size:40px">${fmt(st)} <span style="font-size:18px">so'm</span></div><div style="margin-top:6px">Jami maqsad: <b class="num">${fmt(tt)}</b> so'm</div></div>
+ ${S.goals.map(g=>{const p=Math.min(100,Math.floor(g.s/g.t*100));return `<div class="card"><div class="row sp"><b>🎯 ${esc(g.n)}</b><button class="ic" data-a="gdel" data-v="${g.id}">🗑</button></div><div class="mut num" style="margin:6px 0">${fmt(g.s)} / ${fmt(g.t)} so'm · ${p}% · qoldi ${fmt(Math.max(0,g.t-g.s))}</div><div class="bar" style="margin:0 0 12px"><div style="width:${p}%;background:var(--gr)"></div></div><div class="row"><input class="money gin" inputmode="numeric" data-g="${g.id}" placeholder="Qancha qo'shasiz?"><button class="btn s" data-a="gadd" data-v="${g.id}">Qo'shish</button></div></div>`}).join('')}
+ <div class="card"><b>Yangi maqsad</b><div style="height:10px"></div><input id="gn" placeholder="Maqsad nomi (masalan: Noutbuk)" autocomplete="off"><div style="height:8px"></div><input id="gt" class="money" inputmode="numeric" placeholder="Kerakli summa (so'm)" autocomplete="off"><div style="height:10px"></div><button class="btn" data-a="gnew">Maqsadni qo'shish</button></div>`;
+}
+function chart(v,l,c,f){const mx=Math.max(1,...v);return `<div class="chart">${v.map((x,i)=>`<div class="cb"><span class="num cv">${x?f(x):''}</span><div style="height:${Math.max(4,x/mx*100)}%;background:${x?c:'var(--card2)'}"></div><span class="mut">${l[i]}</span></div>`).join('')}</div>`}
+function stats(){
+ const L=[];for(let i=6;i>=0;i--)L.push({d:day(i),l:DN[new Date(Date.now()-i*864e5).getDay()]});
+ const lb=L.map(x=>x.l),sp=L.map(x=>S.spend.filter(s=>s.d===x.d).reduce((a,s)=>a+s.a,0)),tk=L.map(x=>S.tasks.filter(t=>t.dn===x.d).length),tot=sp.reduce((a,b)=>a+b,0);
+ const mo=day().slice(0,7),ms=S.spend.filter(x=>x.d.startsWith(mo));
+ const top=CATS.map((c,i)=>({c,s:ms.filter(x=>x.c===i).reduce((a,x)=>a+x.a,0)})).sort((a,b)=>b.s-a.s)[0];
+ return `<h1>Statistika</h1><div style="height:10px"></div>
+ <div class="card"><div class="mut">Xarajat · oxirgi 7 kun</div><div class="num" style="font-size:30px;font-weight:800">${fmt(tot)} so'm</div><div class="mut">Kuniga o'rtacha: <span class="num">${fmt(Math.round(tot/7))}</span> so'm</div>${chart(sp,lb,'var(--ac)',kf)}</div>
+ <div class="card"><div class="mut">Bajarilgan vazifalar · oxirgi 7 kun</div><div class="num" style="font-size:30px;font-weight:800">${fmt(tk.reduce((a,b)=>a+b,0))} ta</div>${chart(tk,lb,'var(--gr)',x=>x)}</div>
+ ${top&&top.s?`<div class="card"><div class="mut">Shu oyda eng ko'p xarajat</div><div style="font-size:22px;font-weight:800">${top.c[0]} ${top.c[1]} · <span class="num">${fmt(top.s)}</span> so'm</div></div>`:''}
+ <div class="card"><div class="mut">Ingliz tili</div><div class="row" style="margin-top:8px"><div class="stat" style="background:var(--card2)"><b class="num">${fmt(S.vocab.length)}</b>so'z</div><div class="stat" style="background:var(--card2)"><b class="num">${fmt(S.rounds)}</b>mashq</div><div class="stat" style="background:var(--card2)"><b class="num">${fmt(S.score)}</b>ball</div></div></div>`;
+}
+function start(mode){
+ let qs;
+ if(mode==='grammar')qs=shuffle(GQ.slice()).slice(0,8).map(g=>({p:g[0],o:g[1],a:g[1][g[2]],l:"Bo'sh joyni to'ldiring"}));
+ else{
+  if(S.vocab.length<4){toast("Kamida 4 ta so'z qo'shing");tab='vocab';render();return}
+  qs=shuffle(S.vocab.slice()).slice(0,10).map(w=>{
+   const x=shuffle(S.vocab.filter(y=>y!==w)).slice(0,3);
+   return mode==='words'?{p:w.en,sp:w.en,o:shuffle([w.uz,...x.map(y=>y.uz)]),a:w.uz,l:'Tarjimasini tanlang'}
+   :{p:w.en,sp:w.en,listen:1,o:shuffle([w.en,...x.map(y=>y.en)]),a:w.en,l:"Eshitgan so'zingizni tanlang"}});
+ }
+ Q={mode,qs,i:0,ok:0,ans:null};tab='quiz';render();
+ if(mode==='listen')speak(qs[0].sp);
+}
+function finish(){
+ S.score+=Q.ok*10;S.rounds++;S.done[Q.mode]=true;
+ if(S.last!==day()){S.streak=S.last===day(1)?S.streak+1:1;S.last=day()}
+ save();hap('ok');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,v=b.dataset.v;hap();
+ if(a==='tab'){tab=v;if(v!=='quiz')Q=null;render()}
+ else if(a==='start')start(v);
+ else if(a==='close'){Q=null;tab='home';render()}
+ else if(a==='opt'){
+  if(Q.ans!==null)return;const q=Q.qs[Q.i];Q.ans=q.o[+v];
+  if(Q.ans===q.a){Q.ok++;hap('ok')}else hap('err');
+  render();window.scrollTo(0,document.body.scrollHeight);
+ }
+ else if(a==='next'){Q.i++;Q.ans=null;if(Q.i>=Q.qs.length)finish();render();const q=Q.qs[Q.i];if(q&&q.listen)speak(q.sp)}
+ else if(a==='sq')speak(Q.qs[Q.i].sp,+v);
+ else if(a==='say')speak(S.vocab[+v].en);
+ else if(a==='del'){S.vocab.splice(+v,1);save();list();$('.mut span.num').textContent=fmt(S.vocab.length)}
+ else if(a==='add'){
+  const en=$('#en'),uz=$('#uz');
+  if(addWord(en.value,uz.value)){save();en.value=uz.value='';toast("Qo'shildi ✓");render();$('#en').focus()}
+  else toast(en.value&&uz.value?"Bu so'z allaqachon bor":"Ikkala maydonni to'ldiring");
+ }
+ else if(a==='bulk'){
+  let n=0;$('#bulk').value.split('\n').forEach(l=>{const m=l.match(/^(.+?)(?:\s+[-–]\s+|\s*[=:;,\t]\s*)(.+)$/);if(m)n+=addWord(m[1],m[2])});
+  if(n){save();toast(n+" ta so'z qo'shildi ✓");render()}else toast("Format: apple - olma");
+ }
+ else if(a==='chip'){if(v[0]==='d')$('#td').value=day(-+v.slice(1));else $('#tt').value=v.slice(1)}
+ else if(a==='addtask')addTask();
+ else if(a==='sync')sync();
+ else if(a==='tdone'){const t=S.tasks.find(x=>x.id===v);if(t){t.dn=t.dn?'':day();if(t.dn&&t.sent){unpush(t.id);t.sent=false}save();render(true);if(!t.dn)sync(true)}}
+ else if(a==='tdel'){const t=S.tasks.find(x=>x.id===v);if(t&&t.sent)unpush(t.id);S.tasks=S.tasks.filter(x=>x.id!==v);save();render(true)}
+ else if(a==='cat'){cat=+v;document.querySelectorAll('[data-a=cat]').forEach(c=>c.classList.toggle('on',c.dataset.v===v))}
+ else if(a==='sadd'){const i=$('#sa');i.value=fmt(num(i.value)+ +v)}
+ else if(a==='spadd'){const n=num($('#sa').value);if(!n){toast('Summani kiriting');return}S.spend.unshift({id:uid(),a:n,c:cat,n:$('#sn').value.trim(),d:day()});save();toast("Qo'shildi ✓");render(true)}
+ else if(a==='sdel'){S.spend=S.spend.filter(x=>x.id!==v);save();render(true)}
+ else if(a==='gnew'){const n=$('#gn').value.trim(),t=num($('#gt').value);if(!n||!t){toast('Nom va summani kiriting');return}S.goals.push({id:uid(),n,t,s:0});save();render(true)}
+ else if(a==='gadd'){const g=S.goals.find(x=>x.id===v),i=document.querySelector('.gin[data-g="'+v+'"]'),n=i?num(i.value):0;if(!g||!n){toast('Summani kiriting');return}g.s+=n;save();toast("Qo'shildi ✓");render(true)}
+ else if(a==='gdel'){S.goals=S.goals.filter(x=>x.id!==v);save();render(true)}
+ else if(a==='reset'){
+  if(!resetAsk){resetAsk=true;render();return}
+  S={vocab:seed,score:0,streak:0,last:'',day:day(),done:{},rounds:0,tasks:[],spend:[],goals:[]};resetAsk=false;save();render();
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='srch'){search=e.target.value;list()}else if(e.target.classList.contains('money')){const n=num(e.target.value);e.target.value=n?fmt(n):''}});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ if(e.target.id==='en'){e.preventDefault();$('#uz').focus()}
+ else if(e.target.id==='uz'){e.preventDefault();document.querySelector('[data-a=add]').click()}
+ else if(e.target.id==='tx'){e.preventDefault();addTask()}
+});
+render();sync(true);
+</script>
+</body>
+</html>
